@@ -1,8 +1,29 @@
+# Dependencies and environments
 node_modules/
 __pycache__/
-.env
-*.log
 .venv/
+venv/
 .idea/
 .vscode/
+.DS_Store/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+*_credentials.json
+service-account*.json
+
+# Logs, caches and generated output
+*.log
 *.pyc
+.cache/
+dist/
+build/
+coverage/
