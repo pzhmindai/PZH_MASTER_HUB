@@ -38,3 +38,17 @@ A heuristic scan found email-like and phone-like literals in several source file
 Create an empty private GitHub repository named `PZH-Mind-Website` under `pzhmindai` (do not add a README, license or .gitignore). Once it exists and is visible to the connected GitHub connector, the source can be imported through a controlled local/connector workflow, excluding `brand_tmp/`, `folder.html`, build output, dependencies, and any personal/credential material. Then validate the build and deploy only after a separate approval.
 
 Alternative: upgrade Base44 to a plan that includes GitHub integration, then use its native connect flow to create the private repository and push the full app history. No upgrade or purchase has been initiated.
+
+
+## Update — 2026-12-20: private GitHub source mirror created
+
+- Repository: https://github.com/pzhmindai/PZH-Mind-Website
+- Visibility: private (verified through repository metadata).
+- Source baseline: 142 UTF-8 files imported from Base44 into `main`.
+- Included: root app/build configuration, `src/`, and `base44/` entities/functions.
+- Excluded: `brand_tmp/`, personal resume material, CSV exports, archives, and `folder.html` files.
+- README was corrected to state that this repository is not yet connected to Base44 or `pzhmind.ir`; Base44 GitHub integration is unavailable on the current plan.
+- Build verification: `npm run build` passed in the Base44 app sandbox (exit code 0; only stale Browserslist data warning).
+- A GitHub Actions build workflow was added to verify future pushes and pull requests. No completed GitHub Actions run was visible at the time of this update.
+- Production deployment, domain changes, Base44 app edits, and PR merges were not performed.
+- Next: verify GitHub Actions build, establish preview/staging, then decide on an approved deployment/sync route.
