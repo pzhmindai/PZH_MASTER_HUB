@@ -18,8 +18,10 @@ The app root contains non-source material under `brand_tmp/`, including CSV expo
 A heuristic scan found email-like and phone-like literals in several source files. This is not proof of a credential leak, but those literals must be reviewed before any public release. No values were copied into this report.
 
 ## Integration findings
-- Base44 GitHub connect endpoint was discovered, but the live API returned HTTP 402: GitHub Integration is not available on the current Base44 plan (Builder plan or above required).
+- Base44 GitHub connect endpoint was discovered and its exact contract inspected. It creates a new private repository and pushes the app's code with full history, but only when the workspace plan includes GitHub integration.
+- Live calls to Base44 GitHub connection and organization endpoints returned HTTP 402: GitHub Integration is not available on the current Base44 plan (Builder plan or above required). Therefore the native connect flow cannot currently create the target repo.
 - Base44 source export endpoint is available, but its response is a binary ZIP and the Base44 execute API cannot return binary responses.
+- Base44 CLI is present in the app sandbox and exposes an `eject` command for exporting source. However, the actual `base44 eject` attempt failed with `Not logged in`; the sandbox identity option did not provide CLI authentication for this command. No credentials were printed, requested, or changed.
 - GitHub connector identity is `pzhmindai` and has admin/push permission on the existing repositories.
 - Existing repositories visible to the connector: `pzhmindai/PZH` (public, empty) and `pzhmindai/PZH_MASTER_HUB` (private).
 - GitHub connector tools available in this environment do not expose repository creation or repository visibility changes.
@@ -33,4 +35,6 @@ A heuristic scan found email-like and phone-like literals in several source file
 - Current production hosting/domain mapping for pzhmind.ir remains unverified.
 
 ## Next viable path
-Use a private GitHub repository created under `pzhmindai`, then import a reviewed source export that excludes `brand_tmp/`, `folder.html`, build output, dependencies, and any personal/credential material. If Base44's GitHub plan restriction remains, perform the initial source import through a secure local Git workflow, then validate the build and deploy only after a separate approval.
+Create an empty private GitHub repository named `PZH-Mind-Website` under `pzhmindai` (do not add a README, license or .gitignore). Once it exists and is visible to the connected GitHub connector, the source can be imported through a controlled local/connector workflow, excluding `brand_tmp/`, `folder.html`, build output, dependencies, and any personal/credential material. Then validate the build and deploy only after a separate approval.
+
+Alternative: upgrade Base44 to a plan that includes GitHub integration, then use its native connect flow to create the private repository and push the full app history. No upgrade or purchase has been initiated.
