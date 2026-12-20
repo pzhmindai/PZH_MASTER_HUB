@@ -52,3 +52,12 @@ Alternative: upgrade Base44 to a plan that includes GitHub integration, then use
 - A GitHub Actions build workflow was added to verify future pushes and pull requests. No completed GitHub Actions run was visible at the time of this update.
 - Production deployment, domain changes, Base44 app edits, and PR merges were not performed.
 - Next: verify GitHub Actions build, establish preview/staging, then decide on an approved deployment/sync route.
+
+
+## Follow-up verification — GitHub Actions and dependency inventory (2026-12-20)
+
+- GitHub Actions run `50608469874` on `main` completed with conclusion `success`; checkout, Node setup, dependency installation, and Vite build all succeeded.
+- A repeat `npm run build` in the Base44 app sandbox also exited 0.
+- Added `docs/ASSET_AND_RUNTIME_DEPENDENCIES.md` to the PZH Mind repository. It records the current Base44/Wix image hosts and confirms that backend/auth/data remain Base44-dependent.
+- The image files themselves have not been copied into GitHub; references remain unchanged to avoid breaking the current site.
+- No production code, DNS, hosting, Base44 app, or deployment settings were changed.
