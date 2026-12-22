@@ -14,7 +14,11 @@
 | PZH Insurance AI | در حال توسعه (prototype) | `projects/insurance-ai/README.md` | Verify public deployment, CRM and insurer workflow |
 | Wallex Trading Analysis | بررسی‌نشده / research | `projects/wallex-trading/README.md` | Validate data/API and design backtest before any live trading |
 | Parallel Path | در حال توسعه (framework) | `projects/parallel-path/README.md` | Convert framework into an actionable, documented workflow |
-| Projects with Mohammad | بررسی‌نشده | `projects/mohammad-collaborations/README.md` | Recover project scope, responsibilities and deliverables |
+| Projects with Mohammad (unverified entry; excluded from active portfolio) | خارج از فهرست پروژه‌های تأییدشده | `projects/mohammad-collaborations/README.md` | No action unless a source document or explicit confirmation is found |
+
+## Unverified entries
+
+- **Projects with Mohammad** is an unverified historical label only. No project scope, agreement, deliverable or ownership evidence is currently recorded. It is excluded from the confirmed portfolio and must not be treated as an active PZH project unless supported by a source document or explicit confirmation.
 
 ## Rules
 - Never mark a prototype as production-ready without evidence and tests.
