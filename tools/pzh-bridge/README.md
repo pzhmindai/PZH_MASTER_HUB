@@ -18,7 +18,7 @@ PZH Bridge is designed to keep multiple AI providers and specialist tools ready 
 
 ## Provider catalog
 
-The initial catalog has slots for Zharf, Hoosha, OpenDesign, Z.AI, Manus, OpenAI, Anthropic, Gemini, Ollama and two additional compatible gateways. They are all disabled until their exact connection method, account access, price, capabilities and health checks are verified.
+The initial catalog has slots for Zharf, Polajeh, Novin Cloud AI, Dothoosh, Hoosha, OpenDesign, Z.AI, Manus, OpenAI, Anthropic, Gemini and Ollama. They are all disabled until their exact connection method, account access, price, capabilities and health checks are verified.
 
 A listed provider is NOT a connected provider. Credentials must be stored locally and never committed to GitHub or pasted into ChatGPT. A health check must not trigger paid generation or consume credits.
 
