@@ -5,6 +5,8 @@
 - [x] Telegram control restricted to allowlisted users in private chats.
 - [x] Owner-chat check for approve/reject commands.
 - [x] Existing workspace files are not overwritten by approved proposals.
+- [x] Duplicate paths and replacement of an already-pending proposal are blocked.
+- [x] Windows setup and launch helper scripts added.
 - [x] Proposed local file writes require explicit Telegram approval.
 - [x] After an approved write, GPT reviews the actual saved file contents.
 - [x] Workspace path validation; .env and key files blocked.
