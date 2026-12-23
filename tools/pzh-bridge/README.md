@@ -1,39 +1,38 @@
-# PZH Bridge — Zharf-backed supervisor / builder
+# PZH Bridge — provider-neutral orchestration foundation
 
-A small Windows-friendly local service controlled from a private Telegram bot. It calls both the configured GPT model and Claude model through Zharf, then returns results to Telegram. The GPT model here is an **independent API model**, not this live ChatGPT conversation.
+PZH Bridge is designed to keep multiple AI providers and specialist tools ready as interchangeable routes. It is not tied to Zharf, Claude, Hoosha, Manus or any single vendor.
 
-## Current scope
-- GPT supervisor + Claude builder, both routed through Zharf.
-- Telegram polling with a numeric user allowlist.
-- Claude can propose complete file contents; files are written only after /approve in Telegram.
-- Workspace path validation; .env and key files are blocked.
-- No shell execution, Git push, Cloudflare deployment, publishing, purchases, deletion, or account changes.
+## Current repository structure
 
-## Setup on Windows
-1. Install Python 3.11+.
-2. Copy .env.example to .env in this folder.
-3. Fill ZHARF_API_KEY, PZH_GPT_MODEL, PZH_CLAUDE_MODEL, TELEGRAM_BOT_TOKEN, and TELEGRAM_ALLOWED_USER_IDS locally. Never put secrets in GitHub or ChatGPT.
-4. Run python bridge.py.
-5. Open the Telegram bot and send /start, then a small task.
+- core/contracts.py: shared contracts for tasks, providers, routes and action classes.
+- core/registry.py: provider and route registry.
+- core/router.py: capability-first selection with ordered fallbacks.
+- core/policy.py: fail-closed approval and budget preflight.
+- core/health.py: normalized health-state primitives.
+- adapters/base.py: common adapter protocol.
+- config/providers.yaml: provider catalog; no secrets.
+- config/capabilities.yaml: capability catalog.
+- config/projects.yaml: project registry template.
+- config/policies.yaml: approval, retry and budget defaults.
+- tests/test_routing_core.py: initial routing-policy tests.
 
-## Important
-- Use model identifiers actually available to the account; no model SKU is assumed.
-- API subscription/credit coverage must be confirmed in the Zharf account. This program never tops up or purchases anything.
-- The first live model request may consume Zharf quota. Do not run it until the owner intentionally configures credentials and starts the service.
-- This is the first integration milestone, not the complete PZH command center. GitHub and Cloudflare actions are not enabled yet.
+## Provider catalog
 
+The initial catalog has slots for Zharf, Hoosha, OpenDesign, Z.AI, Manus, OpenAI, Anthropic, Gemini, Ollama and two additional compatible gateways. They are all disabled until their exact connection method, account access, price, capabilities and health checks are verified.
 
-## Architecture direction
+A listed provider is NOT a connected provider. Credentials must be stored locally and never committed to GitHub or pasted into ChatGPT. A health check must not trigger paid generation or consume credits.
 
-This folder is the bootstrap prototype only. The target is a provider-neutral PZH orchestration platform, not a Claude-only workflow and not a Zharf-only dependency. Read [ARCHITECTURE.md](ARCHITECTURE.md) before adding integrations.
+## Routing behavior
 
-The target system separates:
-- capability catalog (what a task needs);
-- provider/model/tool registry (what is available);
-- adapters (how each provider is called);
-- router and fallback policy (which eligible route to use);
-- task orchestration, durable state, project boundaries, approvals, budgets, and audit logs.
+1. A task requests a capability, not a brand.
+2. The registry lists enabled providers that advertise that capability.
+3. The router filters routes by policy and known cost.
+4. It returns one selected route plus ordered fallbacks.
+5. If no safe route exists, the task pauses with a reason.
+6. Non-read-only actions require owner approval; unknown cost blocks paid routing by default.
 
-Planned capability coverage includes reasoning, coding, research, browser/tools, documents/data, image, video, audio, design, marketing/SEO/GEO, analytics, and project/business operations. These are target capabilities, not currently implemented features.
+## Important implementation limits
 
-Do not add a new provider-specific branch directly to the current monolithic bridge. Implement the shared contracts and routing foundation first.
+This is the first modular foundation, not yet a live multi-provider service. The current Telegram bootstrap remains a separate prototype and has not yet been migrated onto this core. Persistent task state, queueing, live health probes, circuit breakers, provider-specific adapters and laptop installation remain future work. Tests have been authored but are not yet reported as executed.
+
+See ARCHITECTURE.md and STATUS.md.
