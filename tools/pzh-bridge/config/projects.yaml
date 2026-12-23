@@ -1,0 +1,18 @@
+# Project registry template. Add real workspace paths only after local validation.
+projects:
+  pzh-mind:
+    enabled: true
+    workspace_env: PZH_WORKSPACE_PZH_MIND
+    allowed_action_classes: [read_only]
+  sushi-show:
+    enabled: false
+    workspace_env: PZH_WORKSPACE_SUSHI_SHOW
+    allowed_action_classes: [read_only]
+  burgerism:
+    enabled: false
+    workspace_env: PZH_WORKSPACE_BURGERISM
+    allowed_action_classes: [read_only]
+  pzh-insurance-ai:
+    enabled: false
+    workspace_env: PZH_WORKSPACE_INSURANCE
+    allowed_action_classes: [read_only]
