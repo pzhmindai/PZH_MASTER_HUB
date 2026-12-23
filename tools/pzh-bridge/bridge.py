@@ -10,10 +10,6 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent
-WORKSPACE = (ROOT / os.getenv("PZH_WORKSPACE", "workspace")).resolve()
-STATE = ROOT / "state"
-PENDING = STATE / "pending.json"
-
 def load_dotenv() -> None:
     path = ROOT / ".env"
     if not path.exists():
@@ -26,9 +22,10 @@ def load_dotenv() -> None:
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 load_dotenv()
-WRITE_BLOCK = re.compile(r"```write:([^
-]+)
-(.*?)```", re.S)
+WORKSPACE = (ROOT / os.getenv("PZH_WORKSPACE", "workspace")).resolve()
+STATE = ROOT / "state"
+PENDING = STATE / "pending.json"
+WRITE_BLOCK = re.compile(r"\x60\x60\x60write:([^\n]+)\n(.*?)\x60\x60\x60", re.S)
 
 
 def env(name: str, default: str | None = None) -> str:
@@ -131,7 +128,7 @@ def run_task(client: Zharf, chat_id: int, objective: str) -> None:
     send(chat_id, "سه دور بررسی انجام شد؛ تأیید نهایی حاصل نشد.\n" + build[:2500])
 
 
-def approve(chat_id: int) -> None:
+def approve(chat_id: int, client: Zharf) -> None:
     if not PENDING.exists():
         send(chat_id, "فایل در انتظار تأیید وجود ندارد.")
         return
@@ -146,7 +143,12 @@ def approve(chat_id: int) -> None:
         target.write_text(f["content"], encoding="utf-8")
         written.append(f["path"])
     PENDING.unlink(missing_ok=True)
-    send(chat_id, "فایل‌ها در workspace محلی ذخیره شدند:\n" + "\n".join("• " + x for x in written) + "\nاین مرحله هنوز به معنی تست، commit یا انتشار نیست.")
+    review_context = "The owner approved writing these files. Review the actual saved contents and return APPROVE or REJECT with concise reasons. Do not claim tests or external actions.\\n\\n" + "\\n\\n".join(f"FILE: {name}\\n" + (WORKSPACE / name).read_text(encoding="utf-8") for name in written)
+    try:
+        review = client.gpt(SUPERVISOR, [{"role": "user", "content": review_context}])
+    except Exception as e:
+        review = "بازبینی GPT انجام نشد: " + str(e)[:800]
+    send(chat_id, "فایل‌ها در workspace محلی ذخیره شدند:\\n" + "\\n".join("• " + x for x in written) + "\\n\\nنتیجه بازبینی GPT:\\n" + review[:2200] + "\\n\\nاین مرحله هنوز به معنی تست اجرایی، commit یا انتشار نیست.")
 
 
 def main() -> None:
