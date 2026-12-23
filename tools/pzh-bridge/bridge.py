@@ -128,6 +128,18 @@ def run_task(client: Zharf, chat_id: int, objective: str) -> None:
     send(chat_id, "سه دور بررسی انجام شد؛ تأیید نهایی حاصل نشد.\n" + build[:2500])
 
 
+def reject(chat_id: int) -> None:
+    if not PENDING.exists():
+        send(chat_id, "درخواست معلقی برای رد کردن وجود ندارد.")
+        return
+    item = json.loads(PENDING.read_text(encoding="utf-8"))
+    if item.get("chat_id") != chat_id:
+        send(chat_id, "این درخواست متعلق به این گفتگو نیست.")
+        return
+    PENDING.unlink(missing_ok=True)
+    send(chat_id, "درخواست فایل رد شد.")
+
+
 def approve(chat_id: int, client: Zharf) -> None:
     if not PENDING.exists():
         send(chat_id, "فایل در انتظار تأیید وجود ندارد.")
@@ -136,9 +148,16 @@ def approve(chat_id: int, client: Zharf) -> None:
     if item.get("chat_id") != chat_id:
         send(chat_id, "این درخواست متعلق به این گفتگو نیست.")
         return
-    written = []
+    # Preflight every destination before writing anything; never overwrite existing files.
+    destinations = []
     for f in item["files"]:
         target = safe_path(f["path"])
+        if target.exists():
+            send(chat_id, f"ذخیره متوقف شد؛ فایل از قبل وجود دارد و بازنویسی نمی‌شود: {f['path']}")
+            return
+        destinations.append((f, target))
+    written = []
+    for f, target in destinations:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(f["content"], encoding="utf-8")
         written.append(f["path"])
@@ -162,18 +181,19 @@ def main() -> None:
             for update in data.get("result", []):
                 offset = update["update_id"] + 1
                 msg = update.get("message") or {}
-                chat_id = (msg.get("chat") or {}).get("id")
+                chat = msg.get("chat") or {}
+                chat_id = chat.get("id")
                 user_id = (msg.get("from") or {}).get("id")
                 body = (msg.get("text") or "").strip()
-                if user_id not in allowed or not chat_id:
+                # Restrict control to allowlisted users in private chats.
+                if user_id not in allowed or not chat_id or chat.get("type") != "private" or chat_id != user_id:
                     continue
                 if body == "/start":
                     send(chat_id, "PZH Bridge آماده است. هدف را به صورت پیام بفرست.\n/approve ذخیره فایل پیشنهادی\n/reject رد فایل پیشنهادی")
                 elif body == "/approve":
                     approve(chat_id, client)
                 elif body == "/reject":
-                    PENDING.unlink(missing_ok=True)
-                    send(chat_id, "درخواست فایل رد شد.")
+                    reject(chat_id)
                 elif body.startswith("/"):
                     send(chat_id, "فرمان شناخته نشد.")
                 else:
