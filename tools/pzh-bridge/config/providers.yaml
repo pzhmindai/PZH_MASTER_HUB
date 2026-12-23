@@ -1,0 +1,57 @@
+# Catalog only. No credentials or secret values belong in this file.
+# Providers remain disabled until a local credential and a live health check exist.
+providers:
+  zharf:
+    adapter: openai_compatible_gateway
+    enabled: false
+    credential_env: ZHARF_API_KEY
+    endpoint_env: ZHARF_OPENAI_BASE
+    notes: "Gateway route; verify model entitlement, API balance, endpoint and terms."
+  hoosha:
+    adapter: hoosha_media
+    enabled: false
+    credential_env: HOOSHA_API_KEY
+    notes: "Media capabilities; use the connected Hoosha integration/API contract."
+  opendesign:
+    adapter: specialist_design
+    enabled: false
+    credential_env: OPENDESIGN_API_KEY
+    notes: "Integration method and API availability must be verified."
+  zai:
+    adapter: zai
+    enabled: false
+    credential_env: ZAI_API_KEY
+    notes: "Verify endpoint, model catalog, account access and pricing."
+  manus:
+    adapter: specialist_agent
+    enabled: false
+    credential_env: MANUS_API_KEY
+    notes: "Use supported API/connector capabilities; do not assume browser access equals API access."
+  openai:
+    adapter: openai_compatible
+    enabled: false
+    credential_env: OPENAI_API_KEY
+    notes: "Direct provider route, subject to account and regional availability."
+  anthropic:
+    adapter: anthropic
+    enabled: false
+    credential_env: ANTHROPIC_API_KEY
+    notes: "Direct provider route, subject to account and regional availability."
+  gemini:
+    adapter: gemini
+    enabled: false
+    credential_env: GEMINI_API_KEY
+    notes: "Direct provider route, subject to account and regional availability."
+  ollama:
+    adapter: ollama
+    enabled: false
+    endpoint_env: OLLAMA_BASE_URL
+    notes: "Local route; enable only after local runtime health check."
+  gateway_slot_1:
+    adapter: openai_compatible_gateway
+    enabled: false
+    notes: "Reserved for a verified multi-model gateway selected by the owner."
+  gateway_slot_2:
+    adapter: openai_compatible_gateway
+    enabled: false
+    notes: "Reserved for a second verified multi-model gateway selected by the owner."
