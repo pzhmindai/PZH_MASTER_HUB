@@ -1,0 +1,29 @@
+# Capability names are stable contracts; provider support is declared separately.
+capabilities:
+  reasoning:
+    description: "Planning, reasoning and structured analysis"
+    routing: [quality, reliability, cost, latency]
+  coding:
+    description: "Code generation, review, debugging and tests"
+    routing: [task_fit, quality, reliability, cost]
+  research:
+    description: "Web research and source verification"
+    routing: [source_quality, freshness, reliability, cost]
+  image_generation:
+    description: "Image creation and editing"
+    routing: [visual_quality, input_support, cost, latency]
+  video_generation:
+    description: "Video creation and editing"
+    routing: [motion_quality, duration_support, cost, latency]
+  speech_audio:
+    description: "Speech, transcription, voice and audio"
+    routing: [language_support, quality, cost, latency]
+  design:
+    description: "Layouts, brand assets and presentations"
+    routing: [design_fit, export_support, cost]
+  agent_execution:
+    description: "Multi-step agentic task execution"
+    routing: [tool_access, task_success, reliability, cost]
+  analytics:
+    description: "Data analysis, dashboards and reporting"
+    routing: [data_access, correctness, reproducibility, cost]
