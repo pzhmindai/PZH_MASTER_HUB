@@ -13,7 +13,22 @@ ROOT = Path(__file__).resolve().parent
 WORKSPACE = (ROOT / os.getenv("PZH_WORKSPACE", "workspace")).resolve()
 STATE = ROOT / "state"
 PENDING = STATE / "pending.json"
-WRITE_BLOCK = re.compile(r"\x60\x60\x60write:([^\n]+)\n(.*?)\x60\x60\x60", re.S)
+
+def load_dotenv() -> None:
+    path = ROOT / ".env"
+    if not path.exists():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+load_dotenv()
+WRITE_BLOCK = re.compile(r"```write:([^
+]+)
+(.*?)```", re.S)
 
 
 def env(name: str, default: str | None = None) -> str:
