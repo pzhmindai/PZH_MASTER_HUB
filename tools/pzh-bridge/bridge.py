@@ -120,6 +120,9 @@ def run_task(client: Zharf, chat_id: int, objective: str) -> None:
             send(chat_id, f"فایل‌سازی متوقف شد: {e}")
             return
         if files:
+            if PENDING.exists():
+                send(chat_id, "یک پیشنهاد فایل دیگر در انتظار تصمیم است؛ ابتدا /approve یا /reject را بزن.")
+                return
             PENDING.write_text(json.dumps({"chat_id": chat_id, "objective": objective, "round": round_no, "files": files}, ensure_ascii=False, indent=2), encoding="utf-8")
             names = "\n".join(f"• {x['path']}" for x in files)
             send(chat_id, f"فایل‌های پیشنهادی آماده‌اند؛ هنوز چیزی ذخیره نشده است.\n{names}\n\nبرای ذخیره /approve و برای رد /reject را بزن.")
@@ -150,8 +153,14 @@ def approve(chat_id: int, client: Zharf) -> None:
         return
     # Preflight every destination before writing anything; never overwrite existing files.
     destinations = []
+    seen = set()
     for f in item["files"]:
         target = safe_path(f["path"])
+        normalized = str(target).casefold()
+        if normalized in seen:
+            send(chat_id, f"ذخیره متوقف شد؛ مسیر تکراری در پیشنهاد وجود دارد: {f['path']}")
+            return
+        seen.add(normalized)
         if target.exists():
             send(chat_id, f"ذخیره متوقف شد؛ فایل از قبل وجود دارد و بازنویسی نمی‌شود: {f['path']}")
             return
