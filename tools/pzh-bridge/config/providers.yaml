@@ -7,6 +7,24 @@ providers:
     credential_env: ZHARF_API_KEY
     endpoint_env: ZHARF_OPENAI_BASE
     notes: "Gateway route; verify model entitlement, API balance, endpoint and terms."
+  polajeh:
+    adapter: openai_compatible_gateway
+    enabled: false
+    credential_env: POLAJEH_API_KEY
+    endpoint_env: POLAJEH_API_BASE
+    notes: "Multi-provider gateway; verify official endpoint, current model catalog and pricing."
+  novin_cloud:
+    adapter: openai_compatible_gateway
+    enabled: false
+    credential_env: NOVIN_CLOUD_API_KEY
+    endpoint: "https://iapi.novin.cloud/v1"
+    notes: "Previously documented API base; re-verify current access, models, limits and pricing."
+  dothoosh:
+    adapter: openai_compatible_gateway
+    enabled: false
+    credential_env: DOTHOOSH_API_KEY
+    endpoint_env: DOTHOOSH_API_BASE
+    notes: "Multi-provider gateway; verify official endpoint and supported tool integrations."
   hoosha:
     adapter: hoosha_media
     enabled: false
@@ -47,11 +65,3 @@ providers:
     enabled: false
     endpoint_env: OLLAMA_BASE_URL
     notes: "Local route; enable only after local runtime health check."
-  gateway_slot_1:
-    adapter: openai_compatible_gateway
-    enabled: false
-    notes: "Reserved for a verified multi-model gateway selected by the owner."
-  gateway_slot_2:
-    adapter: openai_compatible_gateway
-    enabled: false
-    notes: "Reserved for a second verified multi-model gateway selected by the owner."
