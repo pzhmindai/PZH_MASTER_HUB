@@ -1,6 +1,11 @@
 # PZH Bridge status
 
-- [x] Initial code routes GPT and Claude through configured Zharf-compatible endpoints (not yet live-verified).
+## Architecture
+- [x] Provider-neutral target architecture documented.
+- [x] Capability-first routing, provider adapters, project isolation, budgets, approvals, fallback, and phased delivery defined.
+- [ ] Phase 0/1 shared contracts and modular orchestration foundation implemented.
+
+- [x] Prototype routes one configured GPT model and one configured Claude model through Zharf-compatible endpoints (not yet live-verified; prototype only).
 - [x] Telegram polling with numeric user allowlist.
 - [x] Telegram control restricted to allowlisted users in private chats.
 - [x] Owner-chat check for approve/reject commands.
