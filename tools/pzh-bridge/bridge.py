@@ -170,7 +170,7 @@ def main() -> None:
                 if body == "/start":
                     send(chat_id, "PZH Bridge آماده است. هدف را به صورت پیام بفرست.\n/approve ذخیره فایل پیشنهادی\n/reject رد فایل پیشنهادی")
                 elif body == "/approve":
-                    approve(chat_id)
+                    approve(chat_id, client)
                 elif body == "/reject":
                     PENDING.unlink(missing_ok=True)
                     send(chat_id, "درخواست فایل رد شد.")
