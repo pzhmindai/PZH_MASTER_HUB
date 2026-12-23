@@ -15,7 +15,7 @@
 - [ ] Credentials configured locally and provider connections live-verified.
 
 ## Provider catalog state
-Catalog entries exist for Zharf, Hoosha, OpenDesign, Z.AI, Manus, OpenAI, Anthropic, Gemini, Ollama and two generic gateway slots.
+Catalog entries exist for Zharf, Polajeh, Novin Cloud AI, Dothoosh, Hoosha, OpenDesign, Z.AI, Manus, OpenAI, Anthropic, Gemini and Ollama.
 All entries are intentionally disabled. A catalog entry is not a live connection. No credentials were added and no paid API calls were made.
 Provider-specific endpoint formats, account entitlement, regional availability, capabilities and pricing must be verified before enabling each adapter.
 
